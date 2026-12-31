@@ -13,8 +13,9 @@
 预警标准：警戒流量 500 m³/s、保证流量 900 m³/s（data/防汛特征值.csv）。
 
 2. 文件清单
+
 | 文件 | 内容 |
-| ---- | ---- |
+| --- | --- |
 | xaj_model.py 等 5 个一期文件 | 正向模拟、校验、率定、评定、敏感性分析（算法零改动） |
 | config.py / domain.py / db.py | 路径常量、状态机、SQLite 建表 |
 | qc_service.py | UC5 数据入库与质控（缺测/负值/乱序/阈值告警） |
@@ -22,8 +23,9 @@
 | forecast_service.py | UC1 预报流水线 + 输入/参数快照留痕 |
 | signoff_service.py | UC2 复核→签发→发布状态机，未签发禁止发布 |
 | review_service.py | UC3 历史复盘、快照重算、误差导出 |
-| api_main.py | FastAPI 接口层（自动生成 OpenAPI） |
+| api_main.py | FastAPI 接口层（自动生成 openAPI） |
 | events/、data/ | 洪水数据与配置文件 |
+
 3. 快速开始
 bash
 pip install -r requirements.txt
