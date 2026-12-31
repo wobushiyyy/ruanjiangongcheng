@@ -8,10 +8,17 @@ def test_uc5_ingest():
 
 def test_uc4_version_rollback():
     param_service.seed_initial()
-    v2 = param_service.create_version("initial", {"K": 0.8}, "test")
+    sets = param_service.list_sets()
+    # 取一个完整参数方案作为基础，保证 16 个参数齐全
+    base = dict(sets[0]["params"])
+    base["K"] = 0.8
+    v2 = param_service.create_version("initial", base, "test")
     param_service.activate(v2["id"])
     sets = param_service.list_sets()
     assert any(s["id"] == v2["id"] and s["active"] for s in sets)
+    # 回滚到 v1，避免影响后续预报测试
+    old = [s for s in sets if s["version"] == 1][0]
+    param_service.rollback(old["id"])
 
 def test_uc1_uc2_uc3_flow():
     param_service.seed_initial()
